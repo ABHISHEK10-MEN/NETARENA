@@ -1,0 +1,2 @@
+export const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+export async function request(body,delay=0){const start=performance.now();await sleep(delay/2);const response=await fetch('/api/game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(8000)});const data=await response.json();await sleep(delay/2);if(!response.ok)throw Object.assign(Error(data.error||'Network error'),{status:response.status});return {...data,measured:Math.round(performance.now()-start)};}

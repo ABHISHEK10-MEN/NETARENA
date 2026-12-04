@@ -1,0 +1,115 @@
+[project]
+name = "NetArena"
+problem = 16
+time_limit_minutes = 60
+website_count = 1
+phase = "v1.5 UI and README complete; 13 tests passed; browser and deployment verification pending"
+[stack]
+frontend = "HTML CSS Canvas vanilla JS"
+backend = "Node.js REST"
+production_store = "Upstash Redis"
+[verification]
+local_tests = "13 passed, 0 failed"
+browser = "participant recording confirms local two-player combat, shared scoreboard and respawn; 150 ms gameplay observed; prediction comparison pending"
+production = "not deployed"
+[progress]
+implemented = ["rooms", "prediction", "reconciliation", "lag compensation", "anti-cheat", "combat", "latency simulation", "diagnostics"]
+next = "Final v1.4 gameplay and latency smoke test; teammate deploys; two-device live verification"
+
+[participant_environment]
+node_version = "24.15.0"
+os = "Windows"
+launch_status = "v1.2 started successfully on participant Windows laptop"
+next_action = "Test two independent browser windows in v1.2; hand off to deployment teammate"
+
+[multiplayer_regression]
+http_two_client = "passed"
+changes = ["second player invite button", "player count", "quick click shooting", "120 second session timeout"]
+actual_cause = "not conclusively identified"
+
+[deployment]
+github = "teammate owns; user reports ready"
+redis = "pending configuration"
+vercel = "teammate owns; user reports ready; live URL not verified"
+live_multiplayer = "unverified"
+
+[backend_v1_2]
+version = "1.2.0"
+http_combat = "passed"
+retry_idempotence = "passed"
+redis_concurrency = "passed against mock REST server across two processes"
+production_credentials = "not provided; teammate configures"
+browser = "blocked by browser policy; participant retest required"
+
+[participant_v1_2_verification]
+npm_version = "11.12.1"
+passed = 9
+failed = 0
+local_server = "http://localhost:3000"
+interactive_multiplayer = "local combat, shared score and respawn observed"
+
+[reported_data_issue]
+status = "live shared scores observed; refresh/restart persistence not tested"
+report = "Data does not get saved between two players"
+local_storage = "process memory; restart clears rooms"
+redis_storage = "30-minute sliding room expiry"
+browser_session_restore = false
+next_action = "Verify same room and 2/6 count, then live position health and score synchronization; distinguish refresh or restart"
+
+[recording_verification]
+room = "98FCF013"
+players = 2
+shared_score = "Player 2: 2K/0D; Player: 0K/2D"
+respawn = "observed"
+added_latency_ms = 0
+next = "Test 150 ms latency, prediction toggle and live movement; then UI polish and deployment"
+
+[release_v1_3]
+version = "1.3.0"
+changes = ["responsive lobby and match layout", "network diagnostic panel", "core engine explanations"]
+backend_unchanged = true
+automated_passed = 9
+automated_failed = 0
+dom_check = "passed"
+latency_recording = "150 ms simulated RTT with combat and shared score; prediction enabled"
+prediction_toggle_comparison = "not verified"
+browser_smoke_test = "pending on v1.3"
+production = "pending real Redis and Vercel two-client verification"
+
+[release_v1_4]
+version = "1.4.0"
+recording = "Both clients show 1/6; host room 8AC7B1DC; invite URL matches host, but invited client actual room not visible"
+root_cause = "Accidental creation from invite possible; not confirmed by recording"
+changes = ["automatic join from invitation", "prevent creation when code supplied", "server snapshot room identity", "scoreboard room identity"]
+automated_passed = 12
+automated_failed = 0
+frontend_test = "VM simulated DOM with real dispatch, not actual browser"
+browser = "Participant reports v1.4 multiplayer working; final gameplay regression pending"
+production = "pending Redis and Vercel verification"
+
+[final_checkpoint]
+participant_v1_4_connection = "confirmed working by participant"
+last_automated_tests = "12/12 passed in development environment"
+remaining = ["v1.4 combat and latency smoke test", "teammate deployment with Redis credentials", "two-device live verification", "submit links"]
+
+[evaluation_rubric]
+design_approach = 15
+functionality = 60
+topic_specific = 10
+innovation = 10
+code_quality_readme = 5
+total = 100
+participant_verification = "v1.4 local multiplayer, kills and leaderboard reported working"
+priority = "Protect functionality; verify production; optional UI and README refinement"
+source_changes = true
+
+[release_v1_5]
+version = "1.5.0"
+login_required = false
+changes = ["guest game lobby", "arena visuals", "health and score HUD", "measured RTT trend", "evaluator-first README"]
+backend_unchanged = true
+passed = 13
+failed = 0
+browser = "Chromium localhost navigation blocked; simulated DOM and canvas test passed; participant retest required"
+production = "pending live Redis and Vercel verification"
+next = "Test two browser windows, then teammate deploys and verifies two separate devices"
